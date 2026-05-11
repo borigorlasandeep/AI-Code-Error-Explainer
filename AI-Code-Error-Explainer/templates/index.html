@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Error Explainer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-wand-magic-sparkles"></i> AI Code Explainer</h1>
+            <p>Paste your broken code below, and let Gemini AI explain and fix it for you.</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="controls">
+                    <label for="language">Language:</label>
+                    <select id="language">
+                        <option value="Python">Python</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="Java">Java</option>
+                        <option value="C++">C++</option>
+                    </select>
+                </div>
+                <textarea id="code-input" placeholder="Paste your code here...&#10;&#10;def add(a, b)&#10;    return a + b" spellcheck="false"></textarea>
+                <button id="analyze-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i> Explain Error
+                </button>
+            </div>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing code with Gemini AI...</p>
+            </div>
+
+            <div id="error-message" class="hidden">
+                <p id="error-text"></p>
+            </div>
+
+            <div id="result-section" class="hidden">
+                <div class="result-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-bug"></i> Error Type</h2>
+                        <span id="res-error-type" class="badge">SyntaxError</span>
+                    </div>
+                    
+                    <div class="explanation-grid">
+                        <div class="box technical">
+                            <h3><i class="fa-solid fa-microchip"></i> Technical Explanation</h3>
+                            <p id="res-explanation"></p>
+                        </div>
+                        <div class="box beginner">
+                            <h3><i class="fa-solid fa-child"></i> Beginner Explanation</h3>
+                            <p id="res-beginner-explanation"></p>
+                        </div>
+                    </div>
+
+                    <div class="code-box">
+                        <div class="code-header">
+                            <h3><i class="fa-solid fa-code"></i> Corrected Code</h3>
+                            <button id="copy-btn" title="Copy to clipboard">
+                                <i class="fa-regular fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <pre><code id="res-corrected-code"></code></pre>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Powered by Google Gemini API</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
